@@ -1,11 +1,138 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[IIDB262] 남유림 202520210</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body></body>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f1eb;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 8%;
+            border-bottom: 1px solid #ccc;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 0 30px;
+        }
+
+        .tag {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 85px);
+            line-height: 1.15;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 70px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 30px;
+        }
+
+        .info h2 {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .info p {
+            font-size: 17px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                margin: 65px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p>MY PROFILE</p>
+        <p>2026</p>
+    </header>
+
+    <main>
+        <p class="tag">HELLO, NICE TO MEET YOU</p>
+
+        <h1>안녕하세요,<br>남유림입니다.</h1>
+
+        <p class="intro">
+            디자인을 공부하며 일상 속 다양한 것들을
+            새로운 시각으로 바라보고 표현하는 것을 좋아합니다.
+            끊임없이 배우고 경험하며 나만의 디자인을 만들어가고 있습니다.
+        </p>
+
+        <section class="info">
+            <div>
+                <h2>NAME</h2>
+                <p>남유림</p>
+            </div>
+
+            <div>
+                <h2>STUDENT ID</h2>
+                <p>202520210</p>
+            </div>
+
+            <div>
+                <h2>MAJOR</h2>
+                <p>DESIGN</p>
+            </div>
+
+            <div>
+                <h2>INTEREST</h2>
+                <p>Web Design · Typography</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NAM YURIM. ALL RIGHTS RESERVED.
+    </footer>
+
+</body>
 </html>
