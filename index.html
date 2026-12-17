@@ -2,137 +2,284 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[IIDB262] 남유림 202520210</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ART OF NOW</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
 
-        body {
-            background-color: #f4f1eb;
-            color: #222;
-            font-family: Arial, sans-serif;
-        }
+/* 1. 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            padding: 30px 8%;
-            border-bottom: 1px solid #ccc;
-        }
+body {
+    background: #eae5da;
+    color: #171717;
+    font-family: Arial, sans-serif;
+}
 
-        main {
-            max-width: 1000px;
-            margin: 100px auto;
-            padding: 0 30px;
-        }
+/* 2. 포스터 전체 */
+.poster {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 35px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
 
-        .tag {
-            font-size: 13px;
-            letter-spacing: 3px;
-            color: #888;
-            margin-bottom: 25px;
-        }
+/* 3. 상단 정보 */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #171717;
+    padding-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
 
-        h1 {
-            font-size: clamp(40px, 8vw, 85px);
-            line-height: 1.15;
-            margin-bottom: 30px;
-        }
+/* 4. 메인 영역 */
+.main {
+    margin: auto 0;
+    position: relative;
+    padding: 45px 0;
+}
 
-        .intro {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #666;
-            margin-bottom: 70px;
-        }
+/* 작은 제목 */
+.category {
+    color: #d52b24;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
 
-        .info {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            border-top: 1px solid #ccc;
-            padding-top: 30px;
-        }
+/* 큰 타이포그래피 */
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(75px, 15vw, 210px);
+    line-height: 0.82;
+    letter-spacing: -0.08em;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
 
-        .info h2 {
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 12px;
-        }
+h1 span {
+    color: #d52b24;
+    font-style: italic;
+}
 
-        .info p {
-            font-size: 17px;
-        }
+/* 보조 문구 */
+.sub-title {
+    font-size: clamp(15px, 2vw, 23px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #999;
-            font-size: 12px;
-        }
+/* 5. 장식 원형 */
+.graphic {
+    position: absolute;
+    width: clamp(140px, 22vw, 300px);
+    aspect-ratio: 1 / 1;
+    border: 2px solid #d52b24;
+    border-radius: 50%;
+    right: 8%;
+    top: 15%;
+    z-index: 1;
+}
 
-        @media (max-width: 600px) {
-            .info {
-                grid-template-columns: 1fr;
-            }
+.graphic::before {
+    content: "";
+    position: absolute;
+    width: 65%;
+    height: 65%;
+    border: 1px solid #d52b24;
+    border-radius: 50%;
+    top: 17%;
+    left: 17%;
+}
 
-            main {
-                margin: 65px auto;
-            }
-        }
-    </style>
+/* 6. 하단 편집 영역 */
+.bottom {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.7fr;
+    gap: 25px;
+    border-top: 1px solid #171717;
+    padding-top: 20px;
+}
+
+.bottom h3 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.bottom p {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 강조 문구 */
+.highlight {
+    color: #d52b24;
+    font-weight: bold;
+}
+
+/* 7. 태블릿 반응형 */
+@media (max-width: 900px) {
+
+    .poster {
+        padding: 30px 5%;
+    }
+
+    h1 {
+        font-size: clamp(75px, 16vw, 145px);
+    }
+
+    .graphic {
+        right: 2%;
+        top: 20%;
+    }
+
+    .bottom {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottom div:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* 8. 모바일 반응형 */
+@media (max-width: 600px) {
+
+    .poster {
+        padding: 25px 6%;
+        min-height: 100svh;
+    }
+
+    .top {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .main {
+        padding: 60px 0;
+    }
+
+    .category {
+        font-size: 11px;
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        font-size: 19vw;
+        line-height: 0.9;
+        letter-spacing: -0.07em;
+    }
+
+    .sub-title {
+        font-size: 14px;
+        margin-top: 25px;
+    }
+
+    .graphic {
+        width: 38vw;
+        right: 0;
+        top: 10%;
+    }
+
+    .bottom {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 12px;
+    }
+
+    .bottom h3 {
+        font-size: 10px;
+    }
+
+    .bottom p {
+        font-size: 12px;
+    }
+
+    .bottom div:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <header>
-        <p>MY PROFILE</p>
-        <p>2026</p>
+<div class="poster">
+
+    <!-- 상단 정보 -->
+    <header class="top">
+        <p>INDEPENDENT DESIGN</p>
+        <p>VOL. 001 / 2026</p>
     </header>
 
-    <main>
-        <p class="tag">HELLO, NICE TO MEET YOU</p>
+    <!-- 메인 포스터 -->
+    <main class="main">
 
-        <h1>안녕하세요,<br>남유림입니다.</h1>
-
-        <p class="intro">
-            디자인을 공부하며 일상 속 다양한 것들을
-            새로운 시각으로 바라보고 표현하는 것을 좋아합니다.
-            끊임없이 배우고 경험하며 나만의 디자인을 만들어가고 있습니다.
+        <p class="category">
+            ART / CULTURE / LIFE
         </p>
 
-        <section class="info">
-            <div>
-                <h2>NAME</h2>
-                <p>남유림</p>
-            </div>
+        <div class="graphic"></div>
 
-            <div>
-                <h2>STUDENT ID</h2>
-                <p>202520210</p>
-            </div>
+        <h1>
+            THE ART<br>
+            OF <span>NOW.</span>
+        </h1>
 
-            <div>
-                <h2>MAJOR</h2>
-                <p>DESIGN</p>
-            </div>
+        <p class="sub-title">
+            THE BEAUTY OF LIVING IN THE MOMENT
+        </p>
 
-            <div>
-                <h2>INTEREST</h2>
-                <p>Web Design · Typography</p>
-            </div>
-        </section>
     </main>
 
-    <footer>
-        © 2026 NAM YURIM. ALL RIGHTS RESERVED.
+    <!-- 하단 정보 -->
+    <footer class="bottom">
+
+        <div>
+            <h3>01 / CONCEPT</h3>
+            <p>
+                Every moment has its own beauty.
+                Discover the art of now.
+            </p>
+        </div>
+
+        <div>
+            <h3>02 / MESSAGE</h3>
+            <p>
+                지금 이 순간,<br>
+                가장 나다운 순간을 살아가다.
+            </p>
+        </div>
+
+        <div>
+            <h3 class="highlight">TAKE YOUR TIME</h3>
+            <p>
+                LIVE NOW.<br>
+                FEEL MORE.
+            </p>
+        </div>
+
     </footer>
+
+</div>
 
 </body>
 </html>
